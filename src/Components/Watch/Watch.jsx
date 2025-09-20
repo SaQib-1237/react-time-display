@@ -2,7 +2,14 @@ import { useEffect, useState } from "react";
 import "./Watch.css";
 
 const Watch = () => {
-	const [times, setTimes] = useState(new Date().toLocaleTimeString());
+	const [times, setTimes] = useState(
+		new Date().toLocaleTimeString([], {
+			hour: "2-digit",
+			minute: "2-digit",
+			second: "2-digit",
+			hour12: true,
+		})
+	);
 	const [intervalId, setIntervalId] = useState(null);
 
 	const startWatch = () => {
@@ -10,7 +17,14 @@ const Watch = () => {
 			setTimes(new Date().toLocaleTimeString());
 
 			const id = setInterval(() => {
-				setTimes(new Date().toLocaleTimeString());
+				setTimes(
+					new Date().toLocaleTimeString([], {
+						hour: "2-digit",
+						minute: "2-digit",
+						second: "2-digit",
+						hour12: true,
+					})
+				);
 			}, 1000);
 
 			setIntervalId(id);
